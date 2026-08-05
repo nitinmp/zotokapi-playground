@@ -1,0 +1,37 @@
+{
+  "transaction_type": "credit_note",
+  "description": "Notify a customer that a credit note has been issued, with the PDF attached in the template header.",
+  "template_name": "seller_send_credit_note_pdf",
+  "language": "en",
+  "header": {
+    "type": "document",
+    "note": "Upload the PDF via multipart `files`; reference it by filename in the HEADER component."
+  },
+  "body_params": [
+    {
+      "name": "credit_note_number",
+      "placeholder": "{{1}}",
+      "description": "Credit note / document number",
+      "example": "CN/2026/0001"
+    },
+    {
+      "name": "credit_note_date",
+      "placeholder": "{{2}}",
+      "description": "Credit note date",
+      "example": "02-08-2026"
+    },
+    {
+      "name": "credit_amount",
+      "placeholder": "{{3}}",
+      "description": "Credit amount",
+      "example": "2500.00"
+    },
+    {
+      "name": "reason",
+      "placeholder": "{{4}}",
+      "description": "Reason for credit (e.g. return, discount)",
+      "example": "Goods returned"
+    }
+  ],
+  "_note": "Template name and param order are placeholders until confirmed with Zotok."
+}

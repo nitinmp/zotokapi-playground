@@ -1,0 +1,37 @@
+{
+  "transaction_type": "payment_receipt",
+  "description": "Confirm payment received from a customer, with the receipt PDF attached in the template header.",
+  "template_name": "seller_send_payment_receipt_pdf",
+  "language": "en",
+  "header": {
+    "type": "document",
+    "note": "Upload the PDF via multipart `files`; reference it by filename in the HEADER component."
+  },
+  "body_params": [
+    {
+      "name": "receipt_number",
+      "placeholder": "{{1}}",
+      "description": "Payment receipt / document number",
+      "example": "RCPT/2026/0001"
+    },
+    {
+      "name": "payment_date",
+      "placeholder": "{{2}}",
+      "description": "Date payment was received",
+      "example": "02-08-2026"
+    },
+    {
+      "name": "payment_amount",
+      "placeholder": "{{3}}",
+      "description": "Amount received",
+      "example": "12500.00"
+    },
+    {
+      "name": "payment_mode",
+      "placeholder": "{{4}}",
+      "description": "Mode of payment (e.g. UPI, NEFT, Cash)",
+      "example": "UPI"
+    }
+  ],
+  "_note": "Template name and param order are placeholders until confirmed with Zotok."
+}

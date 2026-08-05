@@ -1,0 +1,37 @@
+{
+  "transaction_type": "ledger_statement",
+  "description": "Send a customer their ledger / account statement PDF for a period.",
+  "template_name": "seller_send_ledger_statement_pdf",
+  "language": "en",
+  "header": {
+    "type": "document",
+    "note": "Upload the PDF via multipart `files`; reference it by filename in the HEADER component."
+  },
+  "body_params": [
+    {
+      "name": "period_start",
+      "placeholder": "{{1}}",
+      "description": "Statement period start date",
+      "example": "01-07-2026"
+    },
+    {
+      "name": "period_end",
+      "placeholder": "{{2}}",
+      "description": "Statement period end date",
+      "example": "31-07-2026"
+    },
+    {
+      "name": "opening_balance",
+      "placeholder": "{{3}}",
+      "description": "Opening balance for the period",
+      "example": "5000.00"
+    },
+    {
+      "name": "closing_balance",
+      "placeholder": "{{4}}",
+      "description": "Closing balance for the period",
+      "example": "17500.00"
+    }
+  ],
+  "_note": "Template name and param order are placeholders until confirmed with Zotok."
+}

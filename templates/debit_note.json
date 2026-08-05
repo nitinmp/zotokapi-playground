@@ -1,0 +1,37 @@
+{
+  "transaction_type": "debit_note",
+  "description": "Notify a customer that a debit note has been issued, with the PDF attached in the template header.",
+  "template_name": "seller_send_debit_note_pdf",
+  "language": "en",
+  "header": {
+    "type": "document",
+    "note": "Upload the PDF via multipart `files`; reference it by filename in the HEADER component."
+  },
+  "body_params": [
+    {
+      "name": "debit_note_number",
+      "placeholder": "{{1}}",
+      "description": "Debit note / document number",
+      "example": "DN/2026/0001"
+    },
+    {
+      "name": "debit_note_date",
+      "placeholder": "{{2}}",
+      "description": "Debit note date",
+      "example": "02-08-2026"
+    },
+    {
+      "name": "debit_amount",
+      "placeholder": "{{3}}",
+      "description": "Debit amount",
+      "example": "1500.00"
+    },
+    {
+      "name": "reason",
+      "placeholder": "{{4}}",
+      "description": "Reason for debit (e.g. short supply, price difference)",
+      "example": "Price revision"
+    }
+  ],
+  "_note": "Template name and param order are placeholders until confirmed with Zotok."
+}

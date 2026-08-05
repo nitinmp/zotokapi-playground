@@ -1,0 +1,37 @@
+{
+  "transaction_type": "invoice",
+  "description": "Notify a customer that an invoice is ready, with the PDF attached in the template header.",
+  "template_name": "seller_send_invoice_pdf",
+  "language": "en",
+  "header": {
+    "type": "document",
+    "note": "Upload the PDF via multipart `files`; reference it by filename in the HEADER component."
+  },
+  "body_params": [
+    {
+      "name": "invoice_number",
+      "placeholder": "{{1}}",
+      "description": "Invoice / document number",
+      "example": "INV/2026/0001"
+    },
+    {
+      "name": "invoice_date",
+      "placeholder": "{{2}}",
+      "description": "Invoice date",
+      "example": "02-08-2026"
+    },
+    {
+      "name": "invoice_amount",
+      "placeholder": "{{3}}",
+      "description": "Invoice total amount",
+      "example": "12500.00"
+    },
+    {
+      "name": "due_date",
+      "placeholder": "{{4}}",
+      "description": "Payment due date",
+      "example": "01-09-2026"
+    }
+  ],
+  "_note": "Template name and param order are placeholders until confirmed with Zotok."
+}
