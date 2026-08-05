@@ -19,6 +19,7 @@ API reference:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -27,8 +28,9 @@ from typing import Any
 import requests
 
 from zotok.client import ZotokClient
-from zotok.messaging import build_template_payload
-from zotok.templates import list_templates, load_template
+
+# Folder holding one JSON file per transaction type (invoice.json, etc.)
+TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 # Minimal valid PDF for local testing when no file is provided.
 MINIMAL_PDF = b"""%PDF-1.4
@@ -56,6 +58,76 @@ def load_dotenv(path: Path = Path(".env")) -> None:
             continue
         key, _, value = line.partition("=")
         os.environ.setdefault(key.strip(), value.strip())
+
+
+def list_templates() -> list[str]:
+    """Return available transaction types (one JSON file per type in templates/)."""
+    return sorted(p.stem for p in TEMPLATES_DIR.glob("*.json"))
+
+
+def load_template(transaction_type: str) -> dict[str, Any]:
+    """Load templates/<transaction_type>.json (template name, language, body params)."""
+    path = TEMPLATES_DIR / f"{transaction_type}.json"
+    if not path.is_file():
+        available = ", ".join(list_templates()) or "(none)"
+        raise FileNotFoundError(
+            f"Unknown transaction type '{transaction_type}'. Available: {available}"
+        )
+    return json.loads(path.read_text())
+
+
+def build_template_payload(
+    *,
+    template_name: str,
+    template_language: str,
+    customer_code: str | None,
+    phone: str | None,
+    body_params: list[str],
+    pdf_filename: str | None = None,
+    has_document_header: bool = False,
+) -> dict:
+    """Build the JSON payload for POST /v1/message."""
+    components: list[dict] = []
+
+    if has_document_header:
+        if not pdf_filename:
+            raise ValueError("pdf_filename is required when the template has a document header")
+        components.append(
+            {
+                "type": "HEADER",
+                "parameters": [
+                    {
+                        "type": "document",
+                        "document": {"filename": pdf_filename},
+                    }
+                ],
+            }
+        )
+
+    if body_params:
+        components.append(
+            {
+                "type": "BODY",
+                "parameters": [{"type": "text", "text": value} for value in body_params],
+            }
+        )
+
+    payload: dict = {
+        "template": {
+            "name": template_name,
+            "language": template_language,
+            "components": components,
+        },
+    }
+
+    if customer_code:
+        payload["customerCode"] = customer_code
+    elif phone:
+        payload["phone"] = phone
+    else:
+        raise ValueError("Provide customer_code or phone")
+
+    return payload
 
 
 def _recipient(

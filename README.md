@@ -58,13 +58,11 @@ Pass `--help` for all options and sample body-parameter overrides.
 
 ```
 zotokapi-playground/
-├── transaction_notification.py   # CLI + send helpers for transaction WhatsApp notifications
+├── transaction_notification.py   # Main script: template loading, payload building, send helpers, CLI
 ├── zotok/
-│   ├── client.py                 # Auth and POST /v1/message
-│   ├── messaging.py              # Build template payloads
-│   └── templates.py              # Load template definitions from templates/
+│   └── client.py                   # Auth and POST /v1/message (shared HTTP client)
 ├── templates/
-│   ├── invoice.json              # Template name + body params per transaction type
+│   ├── invoice.json                # Template name + body params per transaction type
 │   ├── credit_note.json
 │   ├── debit_note.json
 │   ├── payment_receipt.json
@@ -73,6 +71,8 @@ zotokapi-playground/
 ├── requirements.txt
 └── .env.example
 ```
+
+Most of the logic lives in **`transaction_notification.py`** so you can read one file top-to-bottom. `zotok/client.py` only handles HTTP calls to the API.
 
 ## Transaction notifications
 
